@@ -16,9 +16,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
   PORTFOLIO — one file, no build step.
-  Edit the PROJECTS, MORE and NOTES arrays near the bottom; the page is drawn from them.
-  Previews: save a screenshot for each project at media/<id>.jpg (nexus, pub, temple, arcade, council, worldvest).
-  Until they exist, each project shows its own colored panel instead of a broken player.
+  Projects, builds and notes are plain HTML in <main>: edit them there, and
+  copy an <article class="project"> to add a project.
+  Previews: save a screenshot for each project at media/<id>.jpg (nexus, starship,
+  council, pub, temple, arcade, worldvest). Rooms uses media/lofi-bedroom.jpg
+  (set with data-img on its article). Until one exists, that project shows its
+  own colored panel instead.
 -->
 <style>
   :root {
@@ -77,7 +80,8 @@
   @media (min-width: 900px) { .project { grid-template-columns: 1.15fr 1fr; } }
   .media { display: block; text-decoration: none; position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--deep); }
   .media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .media .panel { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px 20px; }
+  .media .panel { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px 20px;
+    background: radial-gradient(110% 90% at 78% 18%, color-mix(in srgb, var(--accent) 30%, transparent) 0%, transparent 62%), linear-gradient(165deg, #172a52 0%, #0a1430 100%); }
   .media .panel span { font: 500 1rem/1 var(--display); color: var(--silver); letter-spacing: 0; padding-bottom: 6px; border-bottom: 2px solid var(--accent, var(--haze)); }
   .media.has-media .panel { display: none; }
   .media:hover .panel span { color: #fff; text-decoration: underline; text-underline-offset: .15em; }
@@ -121,6 +125,25 @@
   footer { position: relative; z-index: 2; background: var(--city); padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--muted); font-size: .95rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tyler Hill",
+  "alternateName": "T. Hill",
+  "jobTitle": "Creative Developer",
+  "description": "Creative developer and creative technologist in Denver. Builds 3D worlds that run in a phone's browser with Three.js and WebGL, real-time multiplayer, and AI characters.",
+  "email": "mailto:Thill5523@gmail.com",
+  "url": "https://originsoflate.xyz/t.hill/",
+  "address": { "@type": "PostalAddress", "addressLocality": "Denver", "addressRegion": "CO", "addressCountry": "US" },
+  "worksFor": [
+    { "@type": "Organization", "name": "Shaden Technology", "url": "https://shaden.technology" },
+    { "@type": "Organization", "name": "WorldVest", "url": "https://worldvest.ai" }
+  ],
+  "sameAs": ["https://shaden.technology", "https://worldvest.ai"],
+  "knowsAbout": ["Three.js", "WebGL", "GLSL shaders", "JavaScript", "Web Audio API", "Cloudflare Workers", "LLM integration", "AI agents", "Real-time multiplayer", "Mobile 3D performance"]
+}
+</script>
 </head>
 <body>
 
@@ -132,8 +155,8 @@
       <h1>Tyler Hill</h1>
       <p class="sig">T. Hill</p>
     </div>
-    <p class="lede">Creative developer in Denver. I build 3D worlds that run in a phone's browser, with games, music and AI characters living inside them.</p>
-    <p class="since">Shaden Technology and WorldVest, building since February 2026.</p>
+    <p class="lede">Creative developer in Denver. I build 3D worlds that run in a phone's browser, with games, music and AI characters inside.</p>
+    <p class="since">Shaden Technology and WorldVest. Building since February 2026.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://shaden.technology/lobby/">Enter the Nexus</a>
       <a class="btn btn-quiet" href="#work">See the work</a>
@@ -146,9 +169,17 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>My newest builds: 3D rooms, games and AI agents.</p>
       </div>
-      <div id="projects"></div>
+      <div id="projects">
+        <article class="project" id="rooms" data-img="media/lofi-bedroom.jpg"><a class="media" href="https://originsoflate.xyz/rooms/" aria-label="See the rooms: Music Rooms, live"><div class="panel" style="--accent:#b79cf2"><span>See the rooms</span></div></a><div><h3>Music Rooms</h3><p class="what">Walk-in 3D rooms for bands and artists, built around their songs, posters and links.</p><ul><li>Four starter rooms: a lofi bedroom, a basement, a DJ set and a live concert.</li><li>Every room has three views: painted, mixed, and a hologram drawn in code.</li><li>Drops into any website with one embed snippet.</li></ul><div class="links"><a href="https://originsoflate.xyz/rooms/">See the rooms</a></div></div></article>
+        <article class="project" id="nexus"><a class="media" href="https://shaden.technology/lobby/" aria-label="Enter the Lobby: The Nexus, live"><div class="panel" style="--accent:#5f86b8"><span>Enter the Lobby</span></div></a><div><h3>The Nexus</h3><p class="what">A walkable 3D city. Lit buildings open into rooms with my games, music and AI characters.</p><ul><li>Holds its frame rate on phones by lowering resolution first, and frame rate only as a last resort.</li><li>The downtown grid draws in about 6 calls; each ring of distant towers is one instanced draw.</li><li>Leave any room and you come back out at its door.</li></ul><div class="links"><a href="https://shaden.technology/lobby/">Enter the Lobby</a><span class="hint">Talk to Nexie, then take the elevator down to the ground level to explore the city.</span></div></div></article>
+        <article class="project" id="starship"><a class="media" href="https://originsoflate.xyz/starship/" aria-label="Launch it: Starbase, live"><div class="panel" style="--accent:#ffb547"><span>Launch it</span></div></a><div><h3>Starbase</h3><p class="what">An interactive blueprint of SpaceX’s Starship and its launch site, with a full simulated flight.</p><ul><li>Flies the whole mission: ascent, hot staging, the booster’s return and tower catch, and the ship into a 200 km orbit.</li><li>The booster steers itself home: it predicts where it will come down and ends its boostback burn when that point is the tower.</li><li>Earth and the launch site draw in two passes, one in kilometres and one in metres, so neither runs out of depth precision.</li></ul><div class="links"><a href="https://originsoflate.xyz/starship/">Launch it</a></div></div></article>
+        <article class="project" id="council"><a class="media" href="https://originsoflate.xyz/council/" aria-label="Meet them: The Council, live"><div class="panel" style="--accent:#b79cf2"><span>Meet them</span></div></a><div><h3>The Council</h3><p class="what">Seven AI characters in one conversation. Say a name and that one answers.</p><ul><li>They share one conversation, so each answers knowing what the others said.</li><li>Each knows only what it is given, so it stays in character.</li><li>Model calls run on Cloudflare Workers; API keys never reach the browser.</li></ul><div class="links"><a href="https://originsoflate.xyz/council/">Meet them</a></div></div></article>
+        <article class="project" id="pub"><a class="media" href="https://shaden.technology/pub/" aria-label="Walk in: The Pub, live"><div class="panel" style="--accent:#ff5a5a"><span>Walk in</span></div></a><div><h3>The Pub</h3><p class="what">A first-person bar with an AI bartender, a jukebox and a server who works the room.</p><ul><li>Blinn-Phong lighting instead of PBR: about a third of the cost per pixel, no visible difference.</li><li>Five screens repaint one per frame, in turn, so texture uploads never pile up.</li><li>The music comes from the jukebox itself, so you hear it from where it stands.</li></ul><div class="links"><a href="https://shaden.technology/pub/">Walk in</a></div></div></article>
+        <article class="project" id="temple"><a class="media" href="https://shaden.technology/temple/" aria-label="Go inside: The Temple, live"><div class="panel" style="--accent:#6fd4ff"><span>Go inside</span></div></a><div><h3>The Temple</h3><p class="what">A stone pyramid you fly through, with a column of falling glyphs at its center.</p><ul><li>On a phone, two fingers fly you where you look; the walls lean in, so the room narrows as you climb.</li><li>The glyph rain wraps cones that meet at the apex, with edges erased so the shape never shows.</li><li>The chess set is merged from about 98 meshes into 2.</li></ul><div class="links"><a href="https://shaden.technology/temple/">Go inside</a></div></div></article>
+        <article class="project" id="arcade"><a class="media" href="https://shaden.technology/arcade/" aria-label="Play: The Arcade, live"><div class="panel" style="--accent:#ffd166"><span>Play</span></div></a><div><h3>The Arcade</h3><p class="what">A hall of arcade cabinets. The lit ones play my games.</p><ul><li>Hundreds of cabinets merge into a few meshes; one texture labels every marquee.</li><li>Hologram scanlines fade with distance, so far cabinets glow instead of shimmering.</li><li>Games, art and links come from one JSON file, so the room can hold anyone’s games.</li></ul><div class="links"><a href="https://shaden.technology/arcade/">Play</a></div></div></article>
+        <article class="project" id="worldvest"><a class="media" href="https://worldvest.ai" aria-label="Visit: WorldVest, live"><div class="panel" style="--accent:#3fc1a8"><span>Visit</span></div></a><div><h3>WorldVest</h3><p class="what">A shared market watchlist with an AI analyst, Maya. Co-founded with a friend.</p><ul><li>Stocks refresh every 30 seconds and crypto every 5 minutes, for the whole group at once.</li><li>Maya reads the live watchlist and news, and searches the web for what’s new.</li><li>It offers analysis, not financial advice, and says so.</li></ul><div class="links"><a href="https://worldvest.ai">Visit</a></div></div></article>
+      </div>
     </div>
   </section>
 
@@ -157,7 +188,14 @@
       <div class="section-head">
         <h2 id="more-title">More builds</h2>
       </div>
-      <ul class="more" id="more-list"></ul>
+      <ul class="more" id="more-list">
+        <li><strong><a href="https://shaden.technology/solar/">Solar</a></strong><span>The solar system at one true scale for size, distance and orbits.</span></li>
+        <li><strong><a href="https://lilmayo.cash">LilMayo.Cash</a></strong><span>An endless runner with its own character, music and public leaderboard.</span></li>
+        <li><strong><a href="https://shaden.technology/mines/">Minefield</a></strong><span>Provably fair: the mines come from a seed committed before you click.</span></li>
+        <li><strong><a href="https://shaden.technology/pondering/">Pondering</a></strong><span>A generative polyrhythm instrument in F minor, built on Web Audio.</span></li>
+        <li><strong><a href="https://shaden.technology/diamonds/">Diamond in the Rough</a></strong><span>A grid game with an economy: rubies buy cuts, and the scythe grows.</span></li>
+        <li><strong><a href="https://shaden.technology/chess/">Chess Terminal</a></strong><span>Real-time two-player chess with room codes, presence and chat. No login.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -165,9 +203,13 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="notes-title">Engineering notes</h2>
-        <p>Short write-ups on problems I hit and how I solved them.</p>
+        <p>Problems I hit and how I fixed them.</p>
       </div>
-      <div class="notes" id="notes-list"></div>
+      <div class="notes" id="notes-list">
+        <article class="note"><h3>Auditing and fixing my own six rooms</h3><p>I compared every room side by side, then fixed what I found. The Lobby’s wall rain went from 192 draw calls to 1. The Arcade went from an uneven ~23 FPS to a steady 30. On phones, turning off one depth setting cut the Lobby’s frame work by about a third. All six rooms now share one Three.js download.</p></article>
+        <article class="note"><h3>Rendering that adapts while you move</h3><p>The Nexus watches its own frame time. When it runs slow, it lowers resolution in quarter steps, and halves the frame rate only once resolution hits its floor. It adapts only while you move, so a calm idle frame rate can’t trick it into blurring the city.</p></article>
+        <article class="note"><h3>An AI guide that can only link to rooms I listed</h3><p>Nexie writes a short token for a room, and the page turns it into a button only if that room is on an allowlist. The model can’t put its own link on the page.</p></article>
+      </div>
     </div>
   </section>
 
@@ -179,15 +221,16 @@
       <div class="contact">
         <div>
           <h3>Hiring</h3>
-          <p>I'm looking for creative developer, creative technologist and design engineer roles, in Denver or remote.</p>
+          <p>Open to creative developer, creative technologist and design engineer roles, in Denver or remote.</p>
           <div class="actions">
             <a class="btn btn-primary" href="mailto:Thill5523@gmail.com?subject=Hello%20Tyler">Email Tyler</a>
           </div>
         </div>
         <div>
           <h3>Commissions</h3>
-          <p>I build 3D rooms for brands and venues, listening rooms for album releases, and AI characters that stay in character. Each one ships as a single page you can host anywhere.</p>
+          <p>Walk-in 3D rooms for bands, brands and artists: start from a lofi bedroom, a basement, a DJ set or a live concert, or have one built around you. Your songs, your posters, your links, and it embeds on your own site.</p>
           <div class="actions">
+            <a class="btn btn-quiet" href="https://originsoflate.xyz/rooms/">See the rooms</a>
             <a class="btn btn-quiet" href="mailto:Thill5523@gmail.com?subject=Commission">Ask about a commission</a>
           </div>
         </div>
@@ -210,127 +253,24 @@
 'use strict';
 
 /* =====================================================================
-   CONTENT — edit these. An empty url hides that link instead of
-   leaving a dead one.
-   ===================================================================== */
-const PROJECTS = [
-  { id: 'nexus', name: 'The Nexus',
-    what: 'A walkable city at purple hour. Its lit buildings open into rooms that hold my games, music and AI characters.',
-    decisions: [
-      'Two-stage adaptive rendering: resolution drops first, frame rate halves only at the floor, and it only adapts while you are moving.',
-      'The downtown grid draws in about 6 calls; each ring of distant towers is one instanced draw.',
-      'Leave any room and you come back out at its door.'
-    ],
-    url: 'https://shaden.technology/lobby/', label: 'Enter the Lobby', hint: 'Talk to Nexie, then take the elevator down to the ground level to explore the city.',
-    accent: '#5f86b8' },
-  { id: 'council', name: 'The Council',
-    what: 'Seven AI characters in one conversation. Speak a name and that one answers.',
-    decisions: [
-      'They share the conversation, so each one answers knowing what the others said.',
-      'Each knows only what it is given, so it stays in character and on topic.',
-      'Model calls run on Cloudflare Workers, so API keys never reach the browser.'
-    ],
-    url: 'https://originsoflate.xyz/council/', label: 'Meet them',
-    accent: '#b79cf2' },
-  { id: 'pub', name: 'The Pub',
-    what: 'A first-person bar with an AI bartender, a jukebox and the game on every screen.',
-    decisions: [
-      'Lit with two point lights on Blinn-Phong instead of PBR: about a third of the cost per pixel, and it looks the same at this scale.',
-      'Five broadcast screens repaint one per frame, in turn, so texture uploads never pile up.',
-      'A server works the room table by table, and the music comes from the jukebox, not the whole room.'
-    ],
-    url: 'https://shaden.technology/pub/', label: 'Walk in',
-    accent: '#ff5a5a' },
-  { id: 'temple', name: 'The Temple',
-    what: 'A stone pyramid you can fly through, with a column of falling glyphs at its center.',
-    decisions: [
-      'On a phone you fly with an on-screen thumbstick; the walls lean in, so the room narrows as you climb.',
-      'Glyph rain is wrapped on cones that meet at the apex, with its edges erased so the shape never shows.',
-      'The glass orb is two turning cloud shells, drifting smoke and a Fresnel rim.'
-    ],
-    url: 'https://shaden.technology/temple/', label: 'Go inside',
-    accent: '#6fd4ff' },
-  { id: 'arcade', name: 'The Arcade',
-    what: 'A hall of cabinets. The lit ones play my games.',
-    decisions: [
-      'Each cabinet is drawn from an 11-point side profile, then extruded.',
-      'Hundreds of cabinets are merged by hand into a few meshes, and one texture labels every marquee.',
-      'Games, art and links come from one JSON file, so the room can hold anyone’s games.'
-    ],
-    url: 'https://shaden.technology/arcade/', label: 'Play',
-    accent: '#ffd166' },
-  { id: 'worldvest', name: 'WorldVest',
-    what: 'A separate product from the Nexus: a shared market watchlist with an AI analyst named Maya. Built with a friend.',
-    decisions: [
-      'Stocks refresh every 30 seconds and crypto every 5 minutes, for everyone in the group at once.',
-      'Maya reads the group’s live watchlist and news feed, and searches the web for what’s new.',
-      'It offers analysis to think with, not financial advice, and says so.'
-    ],
-    url: 'https://worldvest.ai', label: 'Visit',
-    accent: '#3fc1a8' }
-];
-
-const MORE = [
-  { name: 'Solar',                what: 'The solar system at one true scale for size, distance and orbits.', url: 'https://shaden.technology/solar/' },
-  { name: 'LilMayo.Cash',         what: 'An endless runner with its own character, music and public leaderboard.', url: 'https://lilmayo.cash' },
-  { name: 'Minefield',            what: 'Provably fair: the mines are set by a seed committed before your click.', url: 'https://shaden.technology/mines/' },
-  { name: 'Pondering',            what: 'A generative polyrhythm instrument in F minor, built on Web Audio.', url: 'https://shaden.technology/pondering/' },
-  { name: 'Diamond in the Rough', what: 'A grid game with an economy: rubies buy cuts, and the scythe grows.', url: 'https://shaden.technology/diamonds/' },
-  { name: 'Chess Terminal',       what: 'Real-time two-player chess with room codes, presence and chat. No login.', url: 'https://shaden.technology/chess/' }
-];
-
-const NOTES = [
-  { title: 'Rendering that adapts while you move',
-    body: 'The Nexus watches its own frame time. When it runs slow it lowers resolution in quarter steps, and halves the frame rate only once resolution is at its floor. It adapts only while you are moving, so a calm idle frame rate can’t trick it into blurring the city.' },
-  { title: 'An AI guide that can only link to rooms I listed',
-    body: 'Nexie writes a short token for a room, and the page turns it into a button only if that room is on an allowlist. The model can’t put a link of its own on the page.' },
-  { title: 'Auditing my own six rooms',
-    body: 'I compared every room side by side: Three.js versions, frame budgets, lights and texture uploads. One finding: the Temple’s rain re-uploads about 200 MB of textures a second. The fixes are going into one shared room core.',
-    status: 'In progress' }
-];
-
-/* =====================================================================
-   RENDER
+   The projects, builds and notes are written in the HTML above, so
+   people, search engines and AI readers all see them without running
+   any script. To add a project, copy one <article class="project">.
+   This only adds each project's preview image: media/<id>.jpg,
+   or the file named in the article's data-img.
+   Until it exists, the coloured panel shows instead.
    ===================================================================== */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const el = (tag, attrs = {}, ...kids) => {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'text') n.textContent = v; else if (k === 'style') n.style.cssText = v; else n.setAttribute(k, v);
-  }
-  kids.flat().forEach(k => k && n.append(k));
-  return n;
-};
-
-const projectsEl = document.getElementById('projects');
-PROJECTS.forEach(p => {
-  const url = p.url || 'https://shaden.technology/lobby/';
-  const label = p.url ? p.label : 'Find it in the Nexus';
-  const media = el('a', { class: 'media', href: url, 'aria-label': `${label}: ${p.name}, live` },
-    el('div', { class: 'panel', style: `--accent:${p.accent};background:radial-gradient(110% 90% at 78% 18%, color-mix(in srgb, ${p.accent} 30%, transparent) 0%, transparent 62%), linear-gradient(165deg, #172a52 0%, #0a1430 100%)` }, el('span', { text: p.panelLabel || label })));
-  // preview image: media/<id>.jpg. Until it exists, the colored panel shows instead.
-  const img = el('img', { src: `media/${p.id}.jpg`, alt: `${p.name}, a screenshot`, loading: 'lazy', decoding: 'async' });
+document.querySelectorAll('#projects .project').forEach(card => {
+  const media = card.querySelector('.media');
+  const img = document.createElement('img');
+  img.alt = card.querySelector('h3').textContent + ', a screenshot';
+  img.loading = 'lazy'; img.decoding = 'async';
   img.addEventListener('load', () => media.classList.add('has-media'));
   img.addEventListener('error', () => img.remove());
+  img.src = card.dataset.img || `media/${card.id}.jpg`;   // data-img overrides the default name
   media.prepend(img);
-  projectsEl.append(el('article', { class: 'project', id: p.id },
-    media,
-    el('div', {},
-      el('h3', { text: p.name }),
-      el('p', { class: 'what', text: p.what }),
-      el('ul', {}, p.decisions.map(d => el('li', { text: d }))),
-      el('div', { class: 'links' }, el('a', { href: url, text: label }), p.hint && el('span', { class: 'hint', text: p.hint })))));
 });
-
-const moreEl = document.getElementById('more-list');
-MORE.forEach(m => moreEl.append(el('li', {},
-  m.url ? el('strong', {}, el('a', { href: m.url, text: m.name })) : el('strong', { text: m.name }),
-  el('span', { text: m.what }))));
-
-const notesEl = document.getElementById('notes-list');
-NOTES.forEach(n => notesEl.append(el('article', { class: 'note' },
-  el('h3', { text: n.title }), el('p', { text: n.body }),
-  n.status ? el('span', { class: 'status', text: n.status }) : null)));
 
 /* =====================================================================
    SKYLINES (seeded, the same every visit) and glyph rain down the whole page
